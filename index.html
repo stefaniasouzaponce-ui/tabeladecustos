@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Tabela de custo – Configurações</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -595,6 +596,8 @@ tr.editr td{background:var(--tab-sel)}.dopen{padding:8px 12px 16px}
 <script>
 (() => {
 'use strict';
+/* Tema: sempre claro, como no Figma */
+document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.style.colorScheme = 'light';
 /* Escala o protótipo como um canvas de 1920px quando a tela é menor */
 const fit = () => { const w = innerWidth, z = w >= 1000 && w < 1920 ? Math.max(.6, w / 1920) : 1, d = document.documentElement; d.style.zoom = z === 1 ? '' : z; d.style.setProperty('--vh', innerHeight / z + 'px'); d.style.setProperty('--vw', w / z + 'px'); window.__z = z; };
 fit(); addEventListener('resize', fit);
@@ -1831,6 +1834,3 @@ $('#hs').addEventListener('keydown', e => { if (e.key !== 'Enter') return; const
 S.loaded = false; renderRoot();
 })();
 </script>
-
-</body>
-</html>
